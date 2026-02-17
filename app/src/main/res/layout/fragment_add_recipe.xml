@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".AddRecipeFragment">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/title_add_recipe"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Add a new recipe"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:background="@drawable/text_background"
+                android:padding="8dp"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <ImageView
+                android:id="@+id/recipe_image"
+                android:layout_width="0dp"
+                android:layout_height="200dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/edit_text_background"
+                android:scaleType="centerInside"
+                android:src="@android:drawable/ic_menu_camera"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/title_add_recipe" />
+
+            <EditText
+                android:id="@+id/recipe_name"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:hint="Recipe Name"
+                android:background="@drawable/text_background"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                app:layout_constraintTop_toBottomOf="@+id/recipe_image"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="16dp" />
+
+            <EditText
+                android:id="@+id/recipe_description"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:hint="Short Description"
+                android:background="@drawable/text_background"
+                android:padding="16dp"
+                android:minLines="3"
+                android:gravity="top"
+                app:layout_constraintTop_toBottomOf="@+id/recipe_name"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="8dp" />
+
+            <TextView
+                android:id="@+id/ingredients_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Ingredients"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:background="@drawable/text_background"
+                android:padding="8dp"
+                app:layout_constraintTop_toBottomOf="@+id/recipe_description"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginTop="16dp" />
+
+            <LinearLayout
+                android:id="@+id/ingredients_container"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/text_background"
+                android:padding="8dp"
+                app:layout_constraintTop_toBottomOf="@+id/ingredients_label"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="8dp" />
+
+            <Button
+                android:id="@+id/add_ingredient_button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Add Ingredient"
+                style="@style/Widget.AppCompat.Button.Borderless"
+                android:textColor="@color/accent_color"
+                app:layout_constraintTop_toBottomOf="@+id/ingredients_container"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginTop="8dp" />
+
+            <EditText
+                android:id="@+id/preparation_time"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:hint="Preparation Time (in minutes)"
+                android:inputType="number"
+                android:background="@drawable/text_background"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                app:layout_constraintTop_toBottomOf="@+id/add_ingredient_button"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="16dp"/>
+
+            <TextView
+                android:id="@+id/difficulty_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="רמת קושי"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/text_background"
+                android:padding="8dp"
+                app:layout_constraintTop_toBottomOf="@+id/preparation_time"
+                app:layout_constraintStart_toStartOf="parent"/>
+
+            <RadioGroup
+                android:id="@+id/difficulty_group"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/text_background"
+                android:padding="8dp"
+                app:layout_constraintTop_toBottomOf="@+id/difficulty_label"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <RadioButton android:id="@+id/difficulty_easy" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="קל"/>
+                <RadioButton android:id="@+id/difficulty_medium" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="בינוני"/>
+                <RadioButton android:id="@+id/difficulty_hard" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="קשה"/>
+            </RadioGroup>
+
+            <TextView
+                android:id="@+id/type_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Type"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/text_background"
+                android:padding="8dp"
+                app:layout_constraintTop_toBottomOf="@+id/difficulty_group"
+                app:layout_constraintStart_toStartOf="parent"/>
+
+            <RadioGroup
+                android:id="@+id/type_group"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/text_background"
+                android:padding="8dp"
+                app:layout_constraintTop_toBottomOf="@+id/type_label"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <RadioButton android:id="@+id/type_dairy" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Dairy"/>
+                <RadioButton android:id="@+id/type_meat" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Meat"/>
+                <RadioButton android:id="@+id/type_vegan" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Vegan"/>
+                <RadioButton android:id="@+id/type_parve" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Parve"/>
+            </RadioGroup>
+
+            <TextView
+                android:id="@+id/category_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Category"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/text_background"
+                android:padding="8dp"
+                app:layout_constraintTop_toBottomOf="@+id/type_group"
+                app:layout_constraintStart_toStartOf="parent"/>
+
+            <Spinner
+                android:id="@+id/category_spinner"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:background="@drawable/text_background"
+                android:layout_marginTop="8dp"
+                app:layout_constraintTop_toBottomOf="@+id/category_label"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <EditText
+                android:id="@+id/calories"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:hint="Calories"
+                android:inputType="number"
+                android:background="@drawable/text_background"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:layout_marginTop="16dp"
+                app:layout_constraintTop_toBottomOf="@+id/category_spinner"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"/>
+
+            <EditText
+                android:id="@+id/preparation_instructions"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:hint="Preparation Instructions"
+                android:inputType="textMultiLine"
+                android:minLines="5"
+                android:gravity="top"
+                android:background="@drawable/text_background"
+                android:padding="16dp"
+                android:layout_marginTop="16dp"
+                app:layout_constraintTop_toBottomOf="@+id/calories"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"/>
+
+            <EditText
+                android:id="@+id/cooking_tools"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:hint="Cooking Tools"
+                android:inputType="textMultiLine"
+                android:minLines="3"
+                android:gravity="top"
+                android:background="@drawable/text_background"
+                android:padding="16dp"
+                android:layout_marginTop="16dp"
+                app:layout_constraintTop_toBottomOf="@+id/preparation_instructions"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"/>
+
+            <Button
+                android:id="@+id/save_recipe_button"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:text="Save Recipe"
+                android:textColor="@color/white"
+                android:backgroundTint="@color/accent_color"
+                android:layout_marginTop="24dp"
+                app:layout_constraintTop_toBottomOf="@+id/cooking_tools"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"/>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
+    <ProgressBar
+        android:id="@+id/progress_bar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

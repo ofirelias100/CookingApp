@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">CooKing App</string>
+    <string name="title_search">Search</string>
+    <string name="title_favorites">Favorites</string>
+    <string name="title_my_recipes">My Recipes</string>
+    <string name="title_add_recipe">Add Recipe</string>
+
+    <string-array name="recipe_categories">
+        <item>Breakfast</item>
+        <item>Lunch</item>
+        <item>Dinner</item>
+        <item>Dessert</item>
+        <item>Snack</item>
+        <item>Appetizer</item>
+        <item>Salad</item>
+        <item>Soup</item>
+        <item>Main Course</item>
+        <item>Side Dish</item>
+        <item>Other</item>
+    </string-array>
+</resources>

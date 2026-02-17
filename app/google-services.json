@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "886118060976",
+    "project_id": "cooking-app-ed0a5",
+    "storage_bucket": "cooking-app-ed0a5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:886118060976:android:2be80fda5aaee72f0abc75",
+        "android_client_info": {
+          "package_name": "com.OfirLihiNaor.cookingapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB7oh9lQjX4JQC3Ubh8Spp7NJJ01rQqo_0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
